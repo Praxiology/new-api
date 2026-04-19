@@ -304,6 +304,16 @@ func SetApiRouter(router *gin.Engine) {
 		{
 			logRoute.GET("/token", middleware.TokenAuthReadOnly(), controller.GetLogByKey)
 		}
+
+		billPushRoute := apiRouter.Group("/bill_push")
+		billPushRoute.Use(middleware.AdminAuth())
+		{
+			billPushRoute.GET("/batches", controller.GetBillPushBatches)
+			billPushRoute.GET("/batches/:batch_id", controller.GetBillPushBatch)
+			billPushRoute.POST("/batches/:batch_id/retry", controller.RetryBillPushBatch)
+			billPushRoute.POST("/trigger", controller.TriggerBillPush)
+		}
+
 		groupRoute := apiRouter.Group("/group")
 		groupRoute.Use(middleware.AdminAuth())
 		{
